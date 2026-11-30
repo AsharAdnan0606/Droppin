@@ -101,7 +101,7 @@ def fetch_url(url, max_redirects=5):
 
 #test block
 if __name__ == "__main__":
-    url = "http://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html"
+    url = "https://www.amazon.com/New-Balance-Womens-Sneaker-Reflection/dp/B0FX5FBLCD?pd_rd_w=70ciu&content-id=amzn1.sym.d459776b-1b95-4783-a5bc-f90d7bad41a9&pf_rd_p=d459776b-1b95-4783-a5bc-f90d7bad41a9&pf_rd_r=BZ8THK0J38E09YG4ED3N&pd_rd_wg=43CnM&pd_rd_r=6f782c01-56f1-4709-ac04-8097bd7b3393&pd_rd_i=B0FX5FBLCD&ref_=pd_hp_d_r_btf_unk_B0FX5FBLCD&th=1&psc=1"
     status, headers, body, final_url = fetch_url(url)
     html = body.decode("utf-8", errors="replace")
 

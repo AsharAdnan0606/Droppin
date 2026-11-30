@@ -2,6 +2,8 @@ import re
 from html import unescape
 from urllib.parse import urljoin
 
+def is_product_page(html):
+    return 'class="product_page"' in html
 
 def parse_price(text):
     m = re.search(r"\d[\d,]*(?:\.\d+)?", text)
