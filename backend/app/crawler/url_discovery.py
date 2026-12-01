@@ -3,12 +3,13 @@ from urllib.parse import urljoin, urlparse
 
 
 def extract_links(html, page_url):
-    links = set()
+    links = []
     for href in re.findall(r'<a\s[^>]*href="([^"]+)"', html):
         full = urljoin(page_url, href)
         full = full.split("#")[0]
         if urlparse(full).scheme in ("http", "https"):
-            links.add(full)
+            if full not in links:
+                links.append(full)
     return links
 
 
