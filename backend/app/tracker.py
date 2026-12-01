@@ -4,6 +4,7 @@ from app.crawler.socket_client import fetch_url
 from app.scraper.product_extractor import extract_product
 from app.storage import load_tracked, save_tracked
 
+import time
 
 def check_all():
     items = load_tracked()
@@ -31,3 +32,11 @@ def check_all():
 
     save_tracked(items)
     return results
+
+def run_forever(interval_seconds):
+    while True:
+        time.sleep(interval_seconds)
+        try:
+            check_all()
+        except Exception as e:
+            print("scheduled check failed:", e)

@@ -1,3 +1,4 @@
+import threading
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import  CORSMiddleware
 from app.crawler.socket_client import fetch_url
@@ -5,13 +6,18 @@ from app.scraper.product_extractor import extract_product, is_product_page
 from pydantic import BaseModel
 from app.crawler.crawler import crawl
 from app.tracker import check_all
-
 from datetime import datetime, timezone
-
 from app.storage import load_tracked, save_tracked
+from contextlib import asynccontextmanager
+from app.tracker import check_all, run_forever
 
+@asynccontextmanager
+async def lifespan(app):
+    thread = threading.Thread(target=run_forever, args=(30,), daemon=True)
+    thread.start()
+    yield
 
-app = FastAPI()
+app = FastAPI(lifespan=lifespan)
 
 class DiscoverRequest(BaseModel):
     url: str
