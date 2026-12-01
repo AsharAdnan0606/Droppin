@@ -1,5 +1,7 @@
 import './App.css'
 import { useEffect, useState } from 'react'
+import PriceChart from "./PriceChart";
+
 
 const CURRENCY = "$";
 const API = "http://127.0.0.1:8000";
@@ -257,7 +259,8 @@ function App() {
                   <div key={t.url} className="flex items-center gap-4 border border-line bg-white p-4">
                     <img src={t.image} className="h-16 w-12 object-contain" />
                     <p className="line-clamp-2 flex-1 font-medium">{t.name}</p>
-                    <Price value={t.price} className="text-2xl" />                    
+                    <Price value={t.price} className="text-2xl" />
+                    <PriceChart history={t.history} />                    
                     <button
                       onClick={() => handleRemove(t.url)}
                       className="rounded border border-line px-3 py-1 text-sm font-medium hover:border-accent hover:text-accent">
