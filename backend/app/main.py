@@ -4,6 +4,7 @@ from app.crawler.socket_client import fetch_url
 from app.scraper.product_extractor import extract_product, is_product_page
 from pydantic import BaseModel
 from app.crawler.crawler import crawl
+from app.tracker import check_all
 
 from datetime import datetime, timezone
 
@@ -95,3 +96,7 @@ def untrack(url: str):
 
     save_tracked(remaining)
     return {"removed": url}
+
+@app.post("/api/check")
+def check():
+    return {"results": check_all()}
