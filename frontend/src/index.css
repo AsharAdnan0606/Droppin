@@ -1,2 +1,11 @@
-@import 'tailwindcss'
+@import "tailwindcss";
 
+@theme {
+  --color-paper: #f5efe3;
+  --color-ink: #1d1a16;
+  --color-accent: #c8431f;
+  --color-drop: #2f6b3f;
+  --color-line: #d9cfbd;
+  --font-display: "Fraunces", serif;
+  --font-body: "Instrument Sans", sans-serif;
+}
