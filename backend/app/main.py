@@ -5,9 +5,20 @@ from app.scraper.product_extractor import extract_product, is_product_page
 from pydantic import BaseModel
 from app.crawler.crawler import crawl
 
+from datetime import datetime, timezone
+
+from app.storage import load_tracked, save_tracked
+
+
 app = FastAPI()
 
 class DiscoverRequest(BaseModel):
+    url: str
+
+class TrackRequest(BaseModel):
+    name: str
+    price: float | None = None
+    image: str | None = None
     url: str
 
 #Default behaviour of browser is to reject/not show response from other site which came due to req by our site, so this part of our code lets browser to allow response for a specific host set in allow_origins
@@ -45,3 +56,30 @@ def discover(req: DiscoverRequest):
     suggestions = [p for p in found if p["url"] != product["url"]]
 
     return {"product": product, "suggestions": suggestions}
+
+
+@app.post("/api/track")
+def track(req: TrackRequest):
+    items = load_tracked()
+
+    for existing in items:
+        if existing["url"] == req.url:
+            raise HTTPException(status_code=409, detail="Already tracking this product")
+
+    item = {
+        "name": req.name,
+        "image": req.image,
+        "url": req.url,
+        "price": req.price,
+        "history": [
+            {"price": req.price, "checked_at": datetime.now(timezone.utc).isoformat()}
+        ],
+    }
+    items.append(item)
+    save_tracked(items)
+    return item
+
+
+@app.get("/api/tracked")
+def tracked():
+    return load_tracked()
