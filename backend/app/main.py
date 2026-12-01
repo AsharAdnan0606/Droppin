@@ -83,3 +83,15 @@ def track(req: TrackRequest):
 @app.get("/api/tracked")
 def tracked():
     return load_tracked()
+
+
+@app.delete("/api/track")
+def untrack(url: str):
+    items = load_tracked()
+    remaining = [i for i in items if i["url"] != url]
+
+    if len(remaining) == len(items):
+        raise HTTPException(status_code=404, detail="Not tracking this product")
+
+    save_tracked(remaining)
+    return {"removed": url}
