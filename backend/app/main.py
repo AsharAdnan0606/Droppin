@@ -10,10 +10,12 @@ from datetime import datetime, timezone
 from app.storage import load_tracked, save_tracked
 from contextlib import asynccontextmanager
 from app.tracker import check_all, run_forever
+from app.scraper.image_meta import fetch_image_meta
+from app.scraper.page_meta import extract_page_meta
 
 @asynccontextmanager
 async def lifespan(app):
-    thread = threading.Thread(target=run_forever, args=(30,), daemon=True)
+    thread = threading.Thread(target=run_forever, args=(3600,), daemon=True)
     thread.start()
     yield
 
@@ -61,6 +63,10 @@ def discover(req: DiscoverRequest):
 
     found = crawl(final_url, max_pages=15, delay=0.5, max_depth=2)
     suggestions = [p for p in found if p["url"] != product["url"]]
+
+    product["image_meta"] = fetch_image_meta(product["image"])
+
+    product["page_meta"] = extract_page_meta(html, headers)
 
     return {"product": product, "suggestions": suggestions}
 
