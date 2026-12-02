@@ -65,6 +65,9 @@ function App() {
         setError(data.detail || "Something went wrong");
       } else {
         setResult(data);
+        console.log("page meta:", data.product.page_meta);
+        console.log("image meta:", data.product.image_meta);
+        
       }
     } catch (err) {
       setError("Could not reach the server");
